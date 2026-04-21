@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MulterTODO - Smart Task Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-rocket"></i>
+                <h1>MulterTODO</h1>
+            </div>
+            <p>Manage your tasks effortlessly with file attachments</p>
+        </header>
+
+        <main>
+            <section class="task-form-section glass-panel">
+                <h2 id="formTitle">Create New Task</h2>
+                <form id="todoForm" enctype="multipart/form-data">
+                    <input type="hidden" id="taskId">
+                    
+                    <div class="form-group">
+                        <input type="text" id="title" name="title" placeholder="Task Title..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="description" name="description" placeholder="Task Description..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group file-upload-wrapper">
+                        <label for="file" class="file-upload-label">
+                            <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                            <span id="file-name-display">Drop a file here or click to upload</span>
+                        </label>
+                        <input type="file" id="file" name="file" class="file-input">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary-btn" id="submitBtn">
+                            <i class="fa-solid fa-plus"></i> Add Task
+                        </button>
+                        <button type="button" class="btn secondary-btn hidden" id="cancelBtn">
+                            <i class="fa-solid fa-xmark"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="task-list-section">
+                <div class="list-header glass-panel">
+                    <h2>Tasks Overview</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="All">All</button>
+                        <button class="filter-btn" data-filter="Pending">Pending</button>
+                        <button class="filter-btn" data-filter="Completed">Completed</button>
+                    </div>
+                </div>
+                
+                <div id="todoList" class="todo-list">
+                    <!-- Tasks injected by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+      <span class="close-modal">&times;</span>
+      <img class="modal-content" id="modalImg">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
